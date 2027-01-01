@@ -1,58 +1,52 @@
-# Provisioning and Managing Azure SQL Database
+# Provisioning an Azure SQL Database and Running Queries in Query Editor
 
-Comprehensive laboratory infrastructure deployment detailing the creation of a single Azure SQL Database, configuring logical server firewall access rules, and executing T-SQL DDL statements using Azure Portal Query Editor.
+## Objective
 
----
+Create an Azure SQL logical server and database in East US, configure server firewall access, and create tables with T-SQL in the Azure Portal Query Editor.
 
-## 1. Architecture & Provisioned Resources
+## Resources Created
 
-### Core Infrastructure Topology
+- Logical SQL server `databaseservertest13`, East US
+- SQL database `Database`, Basic tier, 5 DTUs, 2 GB maximum size
+- Client IP firewall rule for the connecting IPv4 address
+- Firewall exception allowing Azure services and resources to access the server
+- ARM template `template.json` at the repository root
 
-| Resource Type | Resource Name | Specification / Tier | Region / Location |
-| :--- | :--- | :--- | :--- |
-| **Logical SQL Server** | `databaseservertest13` | Azure SQL Logical Server (v12.0) | East US |
-| **SQL Database** | `Database` | Basic Tier (5 DTUs, 2 GB Max Size) | East US |
-| **Firewall Rule** | `ClientIPAddress_2026-10-23_...` | Inbound IPv4 Rule (`86.96.97.46`) | East US |
-| **Firewall Exception** | `AllowAllWindowsAzureIps` | Allow Azure services and resources | East US |
+## Implementation
 
----
+### 1. Inspect the logical SQL server
 
-### Provisioned Environment Validation
+Reviewed `databaseservertest13` in the Azure Portal to confirm it was available in East US with its server name and online database.
 
-![Resource Group Inventory](images/resources.png)
+![SQL server overview](images/01-sql-server-overview.png)
 
-*Resource group overview confirming successful deployment of the logical SQL server databaseservertest13 and SQL database.*
+### 2. Inspect the SQL database
 
----
+Reviewed database `Database` to confirm it was online on the Basic pricing tier.
 
-![Logical SQL Server Overview](images/server-sql.png)
+![SQL database overview](images/02-sql-database-overview.png)
 
-*Logical SQL server overview pane displaying server admin credentials, fully qualified domain name, and associated online database.*
+### 3. Configure the server firewall
 
----
+Enabled selected networks public access, added the client IPv4 firewall rule, and enabled the exception for Azure services and resources.
 
-![SQL Database Overview](images/sql-database-server.png)
+![Configure server firewall](images/03-configure-server-firewall.png)
 
-*SQL database overview pane showing Basic pricing tier status and configuration entry points.*
+### 4. Review the deployed resources
 
----
+Reviewed the resource group to confirm the SQL database and logical SQL server in East US.
 
-## 2. Step-by-Step Implementation
+![Resource group resources](images/04-resource-group-resources.png)
 
-### Step 1: Configure Logical SQL Server Network Firewall
+## Validation
 
-Navigated to the networking settings of `databaseservertest13`, added a client IPv4 firewall rule for `86.96.97.46`, and enabled the exception for Azure services and resources.
+Signed in to Query Editor and executed T-SQL statements creating the `course` and `credit` tables. The messages pane confirmed the query executed successfully.
 
-![Configure Firewall Rules](images/firewall-exceptions-enabled.png)
+![Run Query Editor](images/05-run-query-editor.png)
 
-*Networking panel displaying selected networks public access, added client IPv4 firewall rule, and enabled Azure services exception.*
+## Key Learnings
 
----
-
-### Step 2: Execute T-SQL Schema DDL Queries in Query Editor
-
-Authenticated to the database via Azure Portal Query Editor using server admin credentials and executed T-SQL DDL scripts to create relational database tables.
-
-![Query Editor Execution](images/run-query.png)
-
-*Query Editor interface displaying successful creation of course and credit database tables with relational constraints.*
+- Azure SQL logical server and database provisioning
+- Basic tier database sizing
+- Server firewall rules and the Azure services exception
+- Creating tables with T-SQL in Query Editor
